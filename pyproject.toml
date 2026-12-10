@@ -45,11 +45,12 @@ Repository = "https://github.com/giantmade/giant-people"
 dev = [
     "pytest>=5.2,<6",
     "django-cms>=3.7.2,<4",
-    "black>=19.10b0,<20",
     "pytest-django>=3.9.0,<4",
     "pytest-cov>=2.10.0,<3",
     "pytest-mock>=3.2.0,<4",
     "setuptools<81",
+    "ruff>=0.17.6 ; python_full_version >= '3.7'",
+    "djade>=1.2.0 ; python_full_version >= '3.8'",
 ]
 
 [[tool.uv.index]]
@@ -57,28 +58,6 @@ name = "testpypi"
 url = "https://test.pypi.org/simple/"
 publish-url = "https://test.pypi.org/legacy/"
 explicit = true
-
-[tool.black]
-line-length = 99
-target-version = ['py36']
-include = '\.pyi?$'
-exclude = '''
-/(
-    \.eggs
-  | \.git
-  | \.hg
-  | \.ipython
-  | \.mypy_cache
-  | \.ropeproject
-  | \.tox
-  | \.venv
-  | _build
-  | buck-out
-  | build
-  | dist
-  | migrations
-)/
-'''
 
 [build-system]
 requires = ["hatchling"]
@@ -93,3 +72,18 @@ include = [
     "LICENSE",
     "README.md",
 ]
+
+[tool.ruff]
+line-length = 99
+target-version = "py38"
+exclude = ["migrations"]
+
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+fixable = ["ALL"]
+ignore = ["E501"]
+
+[tool.ruff.lint.isort]
+combine-as-imports = true
+force-sort-within-sections = true
