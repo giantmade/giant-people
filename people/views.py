@@ -1,6 +1,5 @@
-from django.views.generic import ListView
-
 from django.conf import settings
+from django.views.generic import ListView
 
 from .models import Person
 

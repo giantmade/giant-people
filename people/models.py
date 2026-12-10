@@ -1,9 +1,7 @@
+from cms.models import CMSPlugin
 from django.core.validators import URLValidator
 from django.db import models
-from cms.models import CMSPlugin
-
 from filer.fields.image import FilerImageField
-
 from mixins.models import PublishingMixin, PublishingQuerySetMixin, TimestampMixin
 
 
@@ -50,7 +48,6 @@ class PersonAbstract(models.Model):
 
 
 class Person(TimestampMixin, PublishingMixin, PersonAbstract):
-
     objects = PublishingQuerySetMixin.as_manager()
 
     class Meta:
